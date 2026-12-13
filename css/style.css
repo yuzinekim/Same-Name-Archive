@@ -1,0 +1,221 @@
+/* =========================================================
+   Same Name Archive — layout & type (Figma: Creative Studio Mobile, 393 × 852)
+   ========================================================= */
+
+/* ---------- Fonts ---------- */
+/* Times New Roman: Latin letters, numbers, punctuation */
+@font-face { font-family: "SNA Times"; src: url("../fonts/TimesNewRoman.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SNA Times"; src: url("../fonts/TimesNewRomanItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "SNA Times"; src: url("../fonts/TimesNewRomanBold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SNA Times"; src: url("../fonts/TimesNewRomanBoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+/* Noto Serif KR: Korean (subset of the glyphs used today; new glyphs fall back to the full "Noto Serif KR" web font) */
+@font-face { font-family: "SNA Noto Serif KR"; src: url("../fonts/NotoSerifKR-Regular-subset.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "SNA Noto Serif KR"; src: url("../fonts/NotoSerifKR-Medium-subset.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "SNA Noto Serif KR"; src: url("../fonts/NotoSerifKR-Bold-subset.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Times first so Latin/numbers use it; Korean characters fall through to Noto Serif KR */
+  --font: "SNA Times", "Times New Roman", "SNA Noto Serif KR", "Noto Serif KR", serif;
+  --font-ko: "SNA Noto Serif KR", "Noto Serif KR", serif;
+
+  --frame-w: min(100vw, 480px);
+  --u: calc(var(--frame-w) / 393);   /* 1 Figma px, scaled to the screen width (used for photos) */
+
+  --nav-h: 22px;
+  --head-bottom: 55px;   /* bottom of the fixed header (person label + chapter title) */
+  --body-top: 61px;      /* top of the scrolling text frame */
+  --foot-h: 19px;
+  --col: 118px;          /* left edge of the text column */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #fff; color: #000; }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  overflow: hidden;            /* the page itself never scrolls: only the text frame does */
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ---------- Frame ---------- */
+.frame {
+  position: fixed; top: 0; bottom: 0;
+  left: 50%; transform: translateX(-50%);
+  width: var(--frame-w);
+  height: 100vh; height: 100dvh;
+  background: #fff; overflow: hidden;
+}
+
+/* ---------- Fixed nav (Component 2) ---------- */
+.nav {
+  position: absolute; z-index: 10; top: 0; left: 0; right: 0; height: var(--nav-h);
+  background: #fff;
+  font-size: 12px; font-weight: 700; font-style: italic; line-height: 14px;
+}
+.nav a { position: absolute; top: 3px; white-space: nowrap; }
+.nav .nav-home { left: 13px; }
+.nav .nav-workshop { right: 95px; }
+.nav .nav-index { right: 15px; }
+
+/* ---------- Fixed footer ---------- */
+.footer {
+  position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: var(--foot-h);
+  background: #fff; font-size: 11px; line-height: 13px;
+}
+.footer span { position: absolute; top: 3px; white-space: nowrap; }
+.footer .foot-left { left: 14px; }
+.footer .foot-right { right: 14px; text-align: right; }
+
+/* ---------- Person labels (from K¹ …) ---------- */
+.person-label {
+  font-family: var(--font);
+  font-weight: 700;
+  font-style: italic;
+}
+.person-name-ko {           /* Korean inside a person label: Noto Serif KR Bold, never slanted */
+  font-family: var(--font-ko);
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* =========================================================
+   Interview page (frame "from K")
+   ========================================================= */
+.interview .head {
+  position: absolute; z-index: 5; top: var(--nav-h); left: 0; right: 0;
+  height: calc(var(--head-bottom) - var(--nav-h));
+  background: #fff;
+}
+.interview .head .person-label {
+  position: absolute; left: 13px; top: 5px;
+  font-size: 10px; line-height: 24px; white-space: nowrap;
+}
+.interview .head .chapter-title {
+  position: absolute; left: var(--col); right: 15px; top: 9px;
+  font-size: 10px; line-height: 15px; font-weight: 700; font-style: italic;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.chapter-menu {
+  position: absolute; z-index: 5; left: 13px; top: 90px;
+  margin: 0; padding: 0; list-style: none;
+  font-size: 10px; line-height: 24px; font-weight: 700; font-style: italic;
+}
+.chapter-menu a { display: block; text-decoration: underline; text-underline-offset: 1px; text-decoration-thickness: 1px; }
+.chapter-menu a[aria-current="true"] { text-decoration: none; }   /* active chapter */
+
+/* the only vertical scroller: right-hand text column, between the fixed header and the footer */
+.text-frame {
+  position: absolute; left: var(--col); right: 0;
+  top: var(--body-top); bottom: var(--foot-h);
+  overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  background: #fff;
+  padding: 25px 25px 30px 0;
+}
+.qa-list {
+  font-size: 10px; line-height: 15px; letter-spacing: 0;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.qa + .qa { margin-top: 15px; }               /* one empty line between questions */
+.qa .q { margin: 0; }
+.qa .q-num { font-weight: 700; font-style: italic; }
+.qa .q-text { font-weight: 700; text-decoration: underline; text-underline-offset: 1px; text-decoration-thickness: 1px; text-decoration-skip-ink: auto; }
+.qa .a { margin: 0; text-indent: 1.55em; }     /* first-line indent = 6 spaces */
+.notice { margin: 0; font-size: 10px; line-height: 15px; word-break: keep-all; }
+.notice a { text-decoration: underline; text-underline-offset: 1px; }
+
+/* =========================================================
+   Same Name Archive (about) page
+   ========================================================= */
+.page-scroll {
+  position: absolute; left: 0; right: 0; top: var(--nav-h); bottom: var(--foot-h);
+  overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
+.about .photos { position: relative; height: calc(500px - var(--nav-h)); }
+.about .photos img, .about .photos .veil { position: absolute; display: block; }
+.about .photos .veil { background: rgba(255, 255, 255, 0.2); }
+.about .text { padding: 0 15px 30px 13px; }
+.about .ko {
+  margin: calc(620px - 500px) 0 0;
+  font-size: 10.5px; line-height: 15px;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.about .en { margin: 28px 0 0; font-size: 12px; line-height: normal; }
+.about .title { font-weight: 700; font-style: italic; }
+
+/* =========================================================
+   Index page
+   ========================================================= */
+.index-page { position: relative; height: calc(852px - var(--nav-h) - var(--foot-h)); }
+.index-page .rule { position: absolute; left: 0; right: 0; height: 0; border-top: 0.5px solid #000; }
+.index-page .t {
+  position: absolute; white-space: nowrap;
+  font-size: 12px; line-height: 1.4; letter-spacing: -0.01em;
+}
+.index-page .num { font-weight: 700; }
+.index-page .head-link { font-weight: 700; font-style: italic; text-decoration: underline; text-underline-offset: 1px; }
+.index-page .person-link { font-size: 12px; line-height: 24px; letter-spacing: 0; }
+
+/* =========================================================
+   Workshop: Process Archive
+   ========================================================= */
+.process .intro-label {
+  position: absolute; left: 13px; top: 38px;
+  font-size: 10px; font-weight: 700; line-height: normal; letter-spacing: -0.02em;
+}
+.process .intro {
+  position: absolute; left: 128px; right: 15px; top: 36px; margin: 0;
+  font-family: var(--font); font-size: 10px; line-height: normal; letter-spacing: -0.02em;
+  word-break: normal; overflow-wrap: break-word;
+}
+.process .gallery {
+  position: absolute; left: 0; right: 0; top: 86px; bottom: var(--foot-h);
+  overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
+.process .canvas { position: relative; height: calc(1612px * var(--u) + 40px); }
+.process .canvas img { position: absolute; display: block; }
+.process .go {
+  position: absolute; left: 0; right: 0; text-align: center;
+  font-size: 10px; font-weight: 700; line-height: normal; letter-spacing: -0.02em;
+  text-decoration: underline; text-underline-offset: 1px;
+}
+.process .thanks {
+  position: absolute; left: 0; right: 0; text-align: center; margin: 0;
+  font-family: var(--font-ko); font-size: 10px; font-weight: 500; line-height: normal;
+}
+.process .thanks b { font-weight: 700; }
+
+/* =========================================================
+   Workshop: Dialogue
+   ========================================================= */
+.dialogue .photo {
+  position: absolute; display: block;
+  left: calc(9 * var(--u)); top: 56px; width: calc(349 * var(--u)); height: calc(197 * var(--u));
+}
+.dialogue .talk {
+  position: absolute; left: 0; right: 0;
+  top: calc(56px + 197 * var(--u) + 8px); bottom: var(--foot-h);
+  overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 0 12px 30px 13px;
+}
+.dialogue .section-title {
+  margin: 0 0 21px var(--col-d);
+  font-size: 10px; line-height: 15px; font-weight: 700; font-style: italic;
+}
+.dialogue .section + .section { margin-top: 36px; }
+.dialogue .section-title .ko { font-family: var(--font-ko); font-style: normal; font-weight: 700; }
+.dialogue { --col-d: 117px; }  /* text column starts at x = 130 */
+.dialogue .turn { display: flex; align-items: flex-start; }
+.dialogue .turn + .turn { margin-top: 21px; }
+.dialogue .who {
+  flex: 0 0 var(--col-d); padding-right: 8px;
+  font-size: 10px; line-height: 15px;
+}
+.dialogue .said {
+  flex: 1 1 auto; margin: 0; min-width: 0;
+  font-size: 10px; line-height: 15px; letter-spacing: -0.02em;
+  word-break: keep-all; overflow-wrap: break-word;
+}

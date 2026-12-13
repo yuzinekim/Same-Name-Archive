@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Name Archive</title>
+<meta name="claude:search" content="A mobile web archive of interviews with six people who share the Korean name Yujin. Readers pick a person and one of six interview chapters; questions and answers appear in a scrolling serif text column beside a fixed chapter menu. It also has a workshop photo archive and a workshop dialogue transcript, in a minimal black-and-white editorial style.">
+<meta name="description" content="Same Name Archive — 같은 이름을 가진 여섯 명의 유진을 인터뷰와 사진, 워크숍으로 기록한 프로젝트">
+<!-- Full Noto Serif KR, used only for characters added later that the local subset does not contain -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="frame" id="app" aria-live="polite"></div>
+
+<script>window.SNA = { people: {}, order: ["K", "A", "O", "J1", "J2", "C"], addPerson: function (p) { SNA.people[p.code] = p; } };</script>
+<!-- Text data: edit these files only -->
+<script src="data/chapters.js"></script>
+<script src="data/people/K.js"></script>
+<script src="data/people/A.js"></script>
+<script src="data/people/O.js"></script>
+<script src="data/people/J1.js"></script>
+<script src="data/people/J2.js"></script>
+<script src="data/people/C.js"></script>
+<script src="data/workshop.js"></script>
+<script src="data/site.js"></script>
+<!-- Layout -->
+<script src="js/app.js"></script>
+</body>
+</html>
